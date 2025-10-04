@@ -1,0 +1,23 @@
+# AWS Configuration
+aws_region   = "us-east-1"
+project_name = "mysql-debezium-singlestore"
+
+# Network Configuration
+vpc_cidr             = "10.0.0.0/16"
+allowed_cidr_blocks  = ["0.0.0.0/0"]  # Restrict this in production!
+
+# MySQL Configuration
+mysql_instance_class     = "db.t3.medium"
+mysql_allocated_storage  = 20
+mysql_username           = "admin"
+mysql_password           = "YourSecurePassword123!"  # Change this!
+
+# Kafka Configuration
+# MSK cluster uses kafka.t3.small by default
+
+# Debezium Configuration
+debezium_instance_type = "t3.medium"
+
+# SingleStore Configuration
+singlestore_instance_type = "r5.2xlarge"
+singlestore_license       = ""  # Add your SingleStore license key

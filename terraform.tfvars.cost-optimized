@@ -1,0 +1,29 @@
+# Cost-Optimized Configuration (~$60/month vs ~$675/month)
+# Uses SingleStore Cloud Free Tier instead of self-hosted EC2
+# Suitable for dev/test/small production workloads
+
+aws_region   = "us-east-1"
+project_name = "mysql-debezium-singlestore"
+
+# Network Configuration
+vpc_cidr             = "10.0.0.0/16"
+allowed_cidr_blocks  = ["0.0.0.0/0"]  # Restrict this in production!
+
+# MySQL Configuration - Reduced from db.t3.medium
+mysql_instance_class     = "db.t3.micro"      # ~$12/month (was ~$50)
+mysql_allocated_storage  = 20
+mysql_username           = "admin"
+mysql_password           = "YourSecurePassword123!"  # Change this!
+
+# Debezium Configuration - Reduced from t3.medium
+debezium_instance_type = "t3.small"           # ~$15/month (was ~$30)
+
+# SingleStore Configuration - USE SINGLESTORE CLOUD FREE TIER
+# Instead of self-hosting, use SingleStore Cloud:
+# 1. Sign up at https://www.singlestore.com/cloud-trial/
+# 2. Create a free workspace (S-00 tier)
+# 3. Get connection details and use them in Debezium sink connector
+# 4. Comment out singlestore.tf to avoid creating EC2 instance
+# COST: $0 (Free tier: 128GB storage, shared compute)
+singlestore_instance_type = "t3.xlarge"       # Only if self-hosting (not recommended)
+singlestore_license       = ""                # Not needed for cloud free tier

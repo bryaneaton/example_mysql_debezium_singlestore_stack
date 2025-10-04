@@ -1,0 +1,35 @@
+# DEV/TEST Configuration (~$20-30/month)
+# Ultra-cheap setup using free tiers and minimal resources
+
+aws_region   = "us-east-1"
+project_name = "mysql-debezium-dev"
+
+# Network Configuration
+vpc_cidr             = "10.0.0.0/16"
+allowed_cidr_blocks  = ["0.0.0.0/0"]  # Restrict to your IP for better security: ["YOUR_IP/32"]
+
+# MySQL Configuration - FREE TIER (first 12 months)
+mysql_instance_class     = "db.t3.micro"      # FREE tier eligible
+mysql_allocated_storage  = 20                  # FREE tier: 20GB
+mysql_username           = "admin"
+mysql_password           = "ChangeThisPassword123!"  # CHANGE THIS!
+
+# Kafka - Self-hosted on small instance
+kafka_instance_type = "t3.small"              # ~$15/month
+
+# Debezium - Minimal instance
+debezium_instance_type = "t3.small"           # ~$15/month
+
+# SingleStore - USE CLOUD FREE TIER ($0)
+# 1. Sign up: https://www.singlestore.com/cloud-trial/
+# 2. Create S-00 workspace (free forever)
+# 3. Disable singlestore.tf: mv singlestore.tf singlestore.tf.disabled
+singlestore_instance_type = "t3.small"        # Ignore if using cloud
+singlestore_license       = ""
+
+# TOTAL COST: ~$20-30/month
+# - RDS: $0 (free tier, first 12 months)
+# - Kafka: $15/mo
+# - Debezium: $15/mo
+# - NAT: $10-15/mo (minimal data transfer)
+# - SingleStore: $0 (cloud free tier)
