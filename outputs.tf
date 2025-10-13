@@ -15,12 +15,7 @@ output "mysql_database" {
 
 output "kafka_bootstrap_brokers" {
   description = "Kafka bootstrap brokers"
-  value       = aws_msk_cluster.kafka.bootstrap_brokers
-}
-
-output "kafka_bootstrap_brokers_tls" {
-  description = "Kafka bootstrap brokers TLS"
-  value       = aws_msk_cluster.kafka.bootstrap_brokers_tls
+  value       = "${aws_instance.kafka.private_ip}:9092"
 }
 
 output "debezium_instance_id" {
@@ -38,21 +33,6 @@ output "debezium_connect_url" {
   value       = "http://${aws_instance.debezium.public_ip}:8083"
 }
 
-output "singlestore_instance_id" {
-  description = "SingleStore EC2 instance ID"
-  value       = aws_instance.singlestore.id
-}
-
-output "singlestore_private_ip" {
-  description = "SingleStore private IP"
-  value       = aws_instance.singlestore.private_ip
-}
-
-output "singlestore_studio_url" {
-  description = "SingleStore Studio URL (access via port forwarding)"
-  value       = "http://${aws_instance.singlestore.private_ip}:8080"
-}
-
 output "deployment_instructions" {
   description = "Next steps for deployment"
   value       = <<-EOT
@@ -68,11 +48,8 @@ output "deployment_instructions" {
     3. Create Debezium MySQL connector:
        See scripts/create-connector.sh
 
-    4. Connect to SingleStore:
-       aws ssm start-session --target ${aws_instance.singlestore.id}
-
-    5. Monitor data flow:
-       - MySQL -> Kafka -> SingleStore
+    4. Monitor data flow:
+       - MySQL -> Kafka
 
   EOT
 }

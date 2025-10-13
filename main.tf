@@ -1,3 +1,6 @@
+# Cost-optimized version with single NAT gateway
+# To use: rename main.tf to main-dual-nat.tf and this file to main.tf
+
 terraform {
   required_version = ">= 1.0"
   required_providers {
@@ -54,22 +57,23 @@ resource "aws_subnet" "private" {
   }
 }
 
+# COST OPTIMIZATION: Single NAT gateway instead of 2
 resource "aws_eip" "nat" {
-  count  = 2
+  count  = 1  # Changed from 2
   domain = "vpc"
 
   tags = {
-    Name = "${var.project_name}-nat-eip-${count.index + 1}"
+    Name = "${var.project_name}-nat-eip"
   }
 }
 
 resource "aws_nat_gateway" "main" {
-  count         = 2
-  allocation_id = aws_eip.nat[count.index].id
-  subnet_id     = aws_subnet.public[count.index].id
+  count         = 1  # Changed from 2
+  allocation_id = aws_eip.nat[0].id
+  subnet_id     = aws_subnet.public[0].id
 
   tags = {
-    Name = "${var.project_name}-nat-${count.index + 1}"
+    Name = "${var.project_name}-nat"
   }
 }
 
@@ -86,17 +90,18 @@ resource "aws_route_table" "public" {
   }
 }
 
+# COST OPTIMIZATION: Single route table for both private subnets
 resource "aws_route_table" "private" {
-  count  = 2
+  count  = 1  # Changed from 2
   vpc_id = aws_vpc.main.id
 
   route {
     cidr_block     = "0.0.0.0/0"
-    nat_gateway_id = aws_nat_gateway.main[count.index].id
+    nat_gateway_id = aws_nat_gateway.main[0].id
   }
 
   tags = {
-    Name = "${var.project_name}-private-rt-${count.index + 1}"
+    Name = "${var.project_name}-private-rt"
   }
 }
 
@@ -109,7 +114,7 @@ resource "aws_route_table_association" "public" {
 resource "aws_route_table_association" "private" {
   count          = 2
   subnet_id      = aws_subnet.private[count.index].id
-  route_table_id = aws_route_table.private[count.index].id
+  route_table_id = aws_route_table.private[0].id  # Both use same route table
 }
 
 data "aws_availability_zones" "available" {

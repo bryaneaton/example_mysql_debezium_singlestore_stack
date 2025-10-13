@@ -108,31 +108,4 @@ CONNEOF
 
 chmod +x /opt/debezium/create-mysql-connector.sh
 
-# Create SingleStore sink connector script
-cat > /opt/debezium/create-singlestore-sink.sh <<'SINKEOF'
-#!/bin/bash
-
-curl -X POST \
-  http://localhost:8083/connectors \
-  -H 'Content-Type: application/json' \
-  -d '{
-  "name": "singlestore-sink-connector",
-  "config": {
-    "connector.class": "com.singlestore.kafka.SingleStoreSinkConnector",
-    "tasks.max": "1",
-    "topics.regex": "mysql-server.sourcedb.*",
-    "connection.url": "jdbc:mysql://${singlestore_host}:3306",
-    "connection.user": "root",
-    "connection.password": "",
-    "connection.database": "targetdb",
-    "auto.create": "true",
-    "insert.mode": "INSERT",
-    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
-    "value.converter": "org.apache.kafka.connect.json.JsonConverter"
-  }
-}'
-SINKEOF
-
-chmod +x /opt/debezium/create-singlestore-sink.sh
-
 echo "Debezium Connect installation completed"
