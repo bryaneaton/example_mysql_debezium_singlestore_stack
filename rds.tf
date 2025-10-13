@@ -56,11 +56,6 @@ resource "aws_db_parameter_group" "mysql" {
     value = "FULL"
   }
 
-  parameter {
-    name  = "binlog_expire_logs_seconds"
-    value = "86400"
-  }
-
   tags = {
     Name = "${var.project_name}-mysql-params"
   }
