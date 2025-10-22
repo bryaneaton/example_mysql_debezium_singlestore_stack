@@ -41,10 +41,28 @@ variable "mysql_password" {
   sensitive   = true
 }
 
-variable "kafka_instance_type" {
-  description = "EC2 instance type for Kafka"
+variable "msk_kafka_version" {
+  description = "Kafka version for MSK cluster"
   type        = string
-  default     = "t3.large"
+  default     = "3.5.1"
+}
+
+variable "msk_instance_type" {
+  description = "Instance type for MSK brokers"
+  type        = string
+  default     = "kafka.t3.small"
+}
+
+variable "msk_broker_nodes" {
+  description = "Number of broker nodes in MSK cluster"
+  type        = number
+  default     = 2
+}
+
+variable "msk_volume_size" {
+  description = "EBS volume size for MSK brokers (GB)"
+  type        = number
+  default     = 100
 }
 
 variable "debezium_instance_type" {

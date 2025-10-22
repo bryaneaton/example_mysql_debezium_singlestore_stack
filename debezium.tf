@@ -77,7 +77,7 @@ resource "aws_instance" "debezium" {
   iam_instance_profile   = aws_iam_instance_profile.debezium.name
 
   user_data = templatefile("${path.module}/scripts/debezium-init.sh", {
-    kafka_bootstrap_servers = "${aws_instance.kafka.private_ip}:9092"
+    kafka_bootstrap_servers = aws_msk_cluster.main.bootstrap_brokers
     mysql_host             = aws_db_instance.mysql.address
     mysql_port             = aws_db_instance.mysql.port
     mysql_user             = var.mysql_username
@@ -89,7 +89,7 @@ resource "aws_instance" "debezium" {
   }
 
   depends_on = [
-    aws_instance.kafka,
+    aws_msk_cluster.main,
     aws_db_instance.mysql
   ]
 }
